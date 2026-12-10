@@ -1,4 +1,4 @@
-/* Home page behaviour: header, carousels, tabs, videos, cart. */
+/* Header, hero, drawer, search and cart behaviour. The page body has its own script, js/body.js. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -89,71 +89,6 @@
     $('.pm', b).textContent = open ? '−' : '+';
   }));
 
-  /* ---------- horizontal carousel helpers ---------- */
-  /* Dots for a scroller: one per "page" of content. */
-  const dots = (track, box, auto) => {
-    let timer;
-    const pages = () => Math.max(1, Math.ceil((track.scrollWidth - 4) / track.clientWidth));
-    const max = () => track.scrollWidth - track.clientWidth;
-    const current = () => (max() <= 0 ? 0 : Math.round((track.scrollLeft / max()) * (pages() - 1)));
-    const go = (i) => track.scrollTo({ left: (max() * i) / Math.max(1, pages() - 1), behavior });
-    const paint = () => $$('button', box).forEach((b, i) => b.classList.toggle('is-active', i === current()));
-    const build = () => {
-      const n = pages();
-      box.innerHTML = n > 1 ? Array.from({ length: n }, (_, i) => `<button type="button" aria-label="Go to slide ${i + 1}"></button>`).join('') : '';
-      $$('button', box).forEach((b, i) => b.addEventListener('click', () => go(i)));
-      paint();
-    };
-    track.addEventListener('scroll', paint, { passive: true });
-    addEventListener('resize', build);
-    build();
-    if (auto && !reduced) {
-      const start = () => { clearInterval(timer); timer = setInterval(() => go((current() + 1) % pages()), auto); };
-      track.addEventListener('pointerenter', () => clearInterval(timer));
-      track.addEventListener('pointerleave', start);
-      start();
-    }
-  };
-  dots($('.rashi-row'), $('.rashi-dots'), 3500);
-  dots($('.pl2__track'), $('.pl2__dots'), 3000);
-
-  /* drag to scroll with a mouse */
-  $$('.rashi-row, .ptrack').forEach((row) => {
-    let x = null, moved = false;
-    row.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse' && e.button === 0) { x = e.clientX; moved = false; } });
-    addEventListener('pointermove', (e) => {
-      if (x === null) return;
-      if (Math.abs(e.clientX - x) > 4) { moved = true; row.classList.add('is-dragging'); row.style.scrollSnapType = 'none'; }
-      if (moved) { row.scrollLeft -= e.clientX - x; x = e.clientX; }
-    });
-    addEventListener('pointerup', () => { x = null; row.classList.remove('is-dragging'); row.style.scrollSnapType = ''; });
-    row.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
-    row.addEventListener('dragstart', (e) => e.preventDefault());
-  });
-
-  /* rails with arrow buttons and a progress thumb */
-  $$('[data-rail-wrap]').forEach((wrap) => {
-    const rail = $('[data-rail]', wrap);
-    const prev = $('[data-prev]', wrap);
-    const next = $('[data-next]', wrap);
-    const bar = wrap.nextElementSibling?.matches('.dfb-row__bar') ? wrap.nextElementSibling : null;
-    const paint = () => {
-      const max = rail.scrollWidth - rail.clientWidth;
-      prev.hidden = rail.scrollLeft <= 4;
-      next.hidden = rail.scrollLeft >= max - 4;
-      if (!bar) return;
-      bar.style.visibility = max > 4 ? '' : 'hidden';
-      const thumb = $('[data-thumb]', bar);
-      const w = rail.clientWidth / rail.scrollWidth;
-      thumb.style.width = w * 100 + '%';
-      thumb.style.transform = `translateX(${(rail.scrollLeft / rail.scrollWidth / w) * 100}%)`;
-    };
-    prev.addEventListener('click', () => rail.scrollBy({ left: -rail.clientWidth * 0.85, behavior }));
-    next.addEventListener('click', () => rail.scrollBy({ left: rail.clientWidth * 0.85, behavior }));
-    rail.addEventListener('scroll', paint, { passive: true });
-    new ResizeObserver(paint).observe(rail);
-  });
-
   /* ---------- hero ---------- */
   const track = $('.hero__track');
   const slides = $$('.hero__slide', track);
@@ -176,111 +111,6 @@
   track.addEventListener('pointerenter', () => clearInterval(heroTimer));
   track.addEventListener('pointerleave', heroStart);
   heroStart();
-
-  /* ---------- countdown to midnight, India time ---------- */
-  const clock = $('[data-clock]');
-  const tick = () => {
-    const ist = new Date(Date.now() + 5.5 * 3600e3);
-    const left = 86400 - (ist.getUTCHours() * 3600 + ist.getUTCMinutes() * 60 + ist.getUTCSeconds());
-    clock.textContent = [left / 3600, (left % 3600) / 60, left % 60].map((n) => String(Math.floor(n)).padStart(2, '0')).join(':');
-  };
-  tick();
-  setInterval(tick, 1000);
-
-  /* ---------- tabs ---------- */
-  $$('[data-budget]').forEach((tab) => tab.addEventListener('click', () => {
-    const card = tab.closest('[data-card]');
-    $$('[data-budget]', card).forEach((t) => { t.classList.toggle('is-on', t === tab); t.setAttribute('aria-selected', t === tab); });
-    $$('[data-list]', card).forEach((l) => (l.hidden = l.dataset.list !== tab.dataset.budget));
-    $('.dpx-card__foot', card).href = tab.dataset.see;
-  }));
-
-  $$('[data-pslider]').forEach((s) => {
-    $$('[data-tab]', s).forEach((tab) => tab.addEventListener('click', () => {
-      $$('[data-tab]', s).forEach((t) => t.classList.toggle('is-active', t === tab));
-      $$('[data-panel]', s).forEach((p) => {
-        const on = p.dataset.panel === tab.dataset.tab;
-        p.classList.toggle('is-active', on);
-        if (on) { p.scrollLeft = 0; $('[data-viewbtn]', s).href = p.dataset.viewall; }
-      });
-    }));
-  });
-
-  /* On narrow screens the card nearest the centre is full size. */
-  $$('.ptrack').forEach((row) => {
-    const paint = () => {
-      const mid = row.scrollLeft + row.clientWidth / 2;
-      let best, gap = Infinity;
-      [...row.children].forEach((c) => {
-        const d = Math.abs(c.offsetLeft - row.offsetLeft + c.offsetWidth / 2 - mid);
-        if (d < gap) { gap = d; best = c; }
-      });
-      [...row.children].forEach((c) => c.classList.toggle('is-current', c === best));
-    };
-    row.addEventListener('scroll', paint, { passive: true });
-    new ResizeObserver(paint).observe(row);
-  });
-
-  /* ---------- videos ---------- */
-  const videoRail = $('.dvr__rail');
-  const cards = $$('.dvr-card', videoRail);
-  const mmss = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
-  const load = (v) => { if (!v.src) v.src = v.dataset.src; };
-  cards.forEach((card) => {
-    const media = $('.dvr-media', card), v = $('video', card), seek = $('.dvr-seek', card);
-    const toggle = () => { load(v); v.paused ? v.play() : v.pause(); };
-    v.muted = true;
-    v.addEventListener('play', () => media.classList.add('is-playing'));
-    v.addEventListener('pause', () => media.classList.remove('is-playing'));
-    v.addEventListener('timeupdate', () => {
-      const p = v.duration ? v.currentTime / v.duration : 0;
-      seek.value = p * 1000;
-      seek.style.setProperty('--p', p * 100 + '%');
-      $('.dvr-time', card).textContent = mmss(v.currentTime);
-    });
-    seek.addEventListener('input', () => { if (v.duration) v.currentTime = (seek.value / 1000) * v.duration; });
-    $('.dvr-pp', card).addEventListener('click', toggle);
-    v.addEventListener('click', toggle);
-    $('.dvr-snd', card).addEventListener('click', (e) => {
-      v.muted = !v.muted;
-      media.classList.toggle('is-sound', !v.muted);
-      e.currentTarget.setAttribute('aria-pressed', !v.muted);
-    });
-  });
-  /* autoplay the first visible film only */
-  new IntersectionObserver(([entry]) => {
-    const i = activeVideo();
-    cards.forEach((c, n) => {
-      const v = $('video', c);
-      if (entry.isIntersecting && n === i && !reduced) { load(v); v.play().catch(() => {}); } else v.pause();
-    });
-  }, { threshold: 0.35 }).observe(videoRail);
-  const step = () => cards[1].offsetLeft - cards[0].offsetLeft;
-  const activeVideo = () => Math.max(0, Math.min(cards.length - 1, Math.round(videoRail.scrollLeft / step())));
-  videoRail.addEventListener('scroll', () => {
-    const i = activeVideo();
-    $$('.dvr__dot').forEach((d, n) => d.classList.toggle('is-on', n === i));
-    $('[data-vnav="-1"]').disabled = videoRail.scrollLeft <= 4;
-    $('[data-vnav="1"]').disabled = videoRail.scrollLeft >= videoRail.scrollWidth - videoRail.clientWidth - 4;
-  }, { passive: true });
-  $$('[data-vnav]').forEach((b) => b.addEventListener('click', () => videoRail.scrollBy({ left: step() * Number(b.dataset.vnav), behavior })));
-
-  /* ---------- testimonials, journey, why-us ---------- */
-  const arrows = (attr, row) => $$(`[data-${attr}]`).forEach((b) => b.addEventListener('click', () => {
-    const item = row.firstElementChild;
-    row.scrollBy({ left: Number(b.dataset[attr]) * (item.offsetWidth + 14), behavior });
-  }));
-  arrows('it', $('.it-t__track'));
-  arrows('cr', $('.cards-row'));
-
-  const why = $('.wc2__track');
-  const whyPaint = () => {
-    const i = Math.round(why.scrollLeft / why.clientWidth);
-    $$('.wc2__tab').forEach((t, n) => { t.classList.toggle('is-active', n === i); t.setAttribute('aria-selected', n === i); });
-    $$('.wc2__dots button').forEach((t, n) => t.classList.toggle('is-active', n === i));
-  };
-  why.addEventListener('scroll', whyPaint, { passive: true });
-  $$('[data-why]').forEach((b) => b.addEventListener('click', () => why.scrollTo({ left: b.dataset.why * why.clientWidth, behavior })));
 
   /* ---------- cart (stored in this browser only; no checkout) ---------- */
   const cart = new Map();
@@ -349,6 +179,22 @@
     }
   };
 
+  /* Products from the page body carry no catalogue id; they are keyed by title. */
+  const skChange = (line, delta) => {
+    line.qty += delta;
+    line.qty > 0 ? cart.set(line.key, line) : cart.delete(line.key);
+    paintCart();
+  };
+  window.SKCart = {
+    add({ title, img, price }) {
+      const key = 'sk:' + title;
+      skChange(cart.get(key) || { key, sk: true, title, img, price, variant: '', qty: 0 }, 1);
+      toast.classList.add('is-on');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('is-on'), 2500);
+    }
+  };
+
   const openSheet = (pid) => {
     const p = window.DH_PRODUCTS[pid];
     const panel = $('.dpx-sheet__panel');
@@ -380,6 +226,7 @@
     if (t.matches('[data-buy]')) return change(Number(t.dataset.buy), 0, 1);
     if (t.matches('[data-line]')) {
       const l = cart.get(t.closest('[data-key]').dataset.key);
+      if (l.sk) return skChange(l, Number(t.dataset.line));
       return change(l.pid, Number(l.key.split(':')[1]), Number(t.dataset.line));
     }
     if (!t.matches('[data-add], [data-inc], [data-dec]')) return;
@@ -396,7 +243,7 @@
     closeSheet(); setCart(false); setDrawer(false);
   });
   /* product ids are positional, so drop saved lines that no longer match */
-  cart.forEach((l, key) => { if (window.DH_PRODUCTS[l.pid]?.title !== l.title) cart.delete(key); });
+  cart.forEach((l, key) => { if (!l.sk && window.DH_PRODUCTS[l.pid]?.title !== l.title) cart.delete(key); });
   paintCart();
 
   setTimeout(() => $('#dhb-bubble').classList.add('dh-say'), 8000);
