@@ -126,7 +126,7 @@
           <button type="button" class="cd3-close" data-cart-close aria-label="Close">✕</button></header>
         <div class="clone-cart__items"></div>
         <div class="clone-cart__foot"><div class="clone-cart__total"><span>Subtotal</span><span data-total></span></div>
-          <a class="btn btn--block" href="#">Shop on spiritualkingdom.in</a></div>
+          <a class="btn btn--block" href="#">Proceed to checkout</a></div>
       </aside>
     </div>
     <div class="dpx-toast" role="status"><span class="dpx-toast__t">Added to cart</span><button type="button" class="dpx-toast__btn">View cart</button></div>
@@ -135,6 +135,8 @@
 
   const drawerCart = $('#CartDrawer'), toast = $('.dpx-toast'), sheet = $('.dpx-sheet');
   const qtyFor = (pid) => [...cart.values()].filter((l) => l.pid === pid).reduce((a, l) => a + l.qty, 0);
+  /* Every order ships with a free 5 Mukhi Rudraksha (index.html, .gift section) */
+  const giftLine = '<div class="clone-cart__line clone-cart__gift"><img src="assets/img/products/free-rudraksha-2.jpg" alt=""><div><b>5 Mukhi Rudraksha</b><small>Free gift with every order</small></div><span class="clone-cart__free">Free</span></div>';
   const paintCart = () => {
     const lines = [...cart.values()];
     const count = lines.reduce((a, l) => a + l.qty, 0);
@@ -144,9 +146,9 @@
     $('.clone-cart__items').innerHTML = lines.length ? lines.map((l) => `
       <div class="clone-cart__line" data-key="${l.key}"><img src="${l.img}" alt="">
         <div><b></b><small></small></div>
-        <div class="clone-cart__qty"><button type="button" data-line="-1" aria-label="One less">−</button><span>${l.qty}</span><button type="button" data-line="1" aria-label="One more">+</button></div></div>`).join('')
+        <div class="clone-cart__qty"><button type="button" data-line="-1" aria-label="One less">−</button><span>${l.qty}</span><button type="button" data-line="1" aria-label="One more">+</button></div></div>`).join('') + giftLine
       : '<p class="clone-cart__empty">Your cart is empty.</p>';
-    $$('.clone-cart__line').forEach((el) => {
+    $$('.clone-cart__line[data-key]').forEach((el) => {
       const l = cart.get(el.dataset.key);
       $('b', el).textContent = l.title;
       $('small', el).textContent = [l.variant, l.price].filter(Boolean).join(' · ');

@@ -348,3 +348,34 @@ body.template-index { background: var(--ivory); }
   .sk-body .sb-meta { font-size: 11px; }
   .sk-body .sb-d, .sk-body [data-panel="tab_11"] .sb-meta { display: none; }
 }
+
+/* Free 5 Mukhi Rudraksha with every order */
+.sk-body .gift { padding: 8px 0 80px; }
+.sk-body .gift-band { --gold: #e8c46a; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 64px; align-items: center; padding: 32px 64px 36px 32px; border-radius: 28px; background: #5c1018; color: #f3e9dc; }
+.sk-body .gift-media { position: relative; aspect-ratio: 3 / 2; }
+.sk-body .gift-main { width: 76%; height: 100%; border-radius: 20px; object-fit: cover; }
+.sk-body .gift-box { position: absolute; right: 0; bottom: -8%; width: 40%; aspect-ratio: 1; border: 5px solid #5c1018; border-radius: 18px; object-fit: cover; box-shadow: 0 22px 40px -20px #000000b3; }
+.sk-body .gift-worth { position: absolute; left: 14px; top: 14px; padding: 6px 12px; border-radius: 999px; background: #f3e9dc; color: #5c1018; font-size: 13px; font-weight: 700; }
+.sk-body .gift-copy h2 { color: #fff; font: 400 38px/1.2 var(--serif); text-wrap: balance; }
+.sk-body .gift-copy h2 span { display: block; color: var(--gold); }
+.sk-body .gift-copy p { max-width: 52ch; margin-top: 16px; color: #ecdccf; line-height: 1.65; }
+.sk-body .gift-facts { display: grid; gap: 12px; margin: 24px 0 32px; }
+.sk-body .gift-facts li { display: flex; align-items: center; gap: 12px; font-size: 15px; }
+.sk-body .gift-facts .ico { width: 18px; height: 18px; flex: none; color: var(--gold); }
+.sk-body .btn-gold { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 26px; border-radius: 14px; background: var(--gold); color: #3a0a0f; font-size: 15px; font-weight: 700; transition: transform .2s, background .2s; }
+.sk-body .btn-gold .ico { width: 16px; height: 16px; transition: transform .2s; }
+.sk-body .btn-gold:hover { background: #f0d385; transform: translateY(-1px); }
+.sk-body .btn-gold:hover .ico { transform: translateX(3px); }
+.sk-body .btn-gold:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@media (max-width: 1199px) {
+  .sk-body .gift-band { gap: 40px; padding: 32px 40px 40px 32px; }
+  .sk-body .gift-copy h2 { font-size: 32px; }
+}
+@media (max-width: 700px) {
+  .sk-body .gift { padding: 0 0 48px; }
+  .sk-body .gift-band { grid-template-columns: 1fr; gap: 36px; padding: 16px 16px 28px; border-radius: 20px; }
+  .sk-body .gift-copy h2 { font-size: 25px; }
+  .sk-body .gift-copy p, .sk-body .gift-facts li { font-size: 14px; }
+  .sk-body .gift-facts { display: none; }
+  .sk-body .gift-copy p { margin-bottom: 22px; }
+}

@@ -1,6 +1,6 @@
 window.DH = {
  "header": {
-  "announce": "Natural crystals, Rudraksha & Vastu décor · Delivered across India",
+  "announce": "Free 5 Mukhi Rudraksha with every order · Delivered across India",
   "track": "#",
   "trackIcon": "a0",
   "words": [
