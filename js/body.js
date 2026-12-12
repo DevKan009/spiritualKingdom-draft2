@@ -124,7 +124,9 @@
   const select = $('select', all);
   const loadMore = $('[data-more]', all);
   let types = [];
+  let typeLabel = '';
   let limit = page;
+  const has = (p) => !types.length || p.dataset.type.split(' ').some((t) => types.includes(t));
   const sorters = {
     featured: (a, b) => products.indexOf(a) - products.indexOf(b),
     low: (a, b) => a.dataset.price - b.dataset.price,
@@ -133,20 +135,32 @@
   };
   const render = () => {
     const sorted = [...products].sort(sorters[select.value]);
-    const matches = sorted.filter((p) => !types.length || types.includes(p.dataset.type));
+    const matches = sorted.filter(has);
     products.forEach((p) => { p.hidden = true; });
     matches.slice(0, limit).forEach((p) => { p.hidden = false; });
     productGrid.append(...sorted);
-    $('.count', all).textContent = `Showing ${Math.min(limit, matches.length)} of ${matches.length}`;
+    $('.count', all).textContent = `Showing ${Math.min(limit, matches.length)} of ${matches.length}${typeLabel ? ` · ${typeLabel}` : ''}`;
     $('.empty', all).hidden = matches.length > 0;
     loadMore.hidden = limit >= matches.length;
   };
   chips.forEach((chip) => chip.addEventListener('click', () => {
     chips.forEach((c) => c.setAttribute('aria-pressed', c === chip));
     types = chip.dataset.values.split(' ').filter(Boolean);
+    typeLabel = '';
     limit = page;
     render();
   }));
+  /* Category tiles, purpose cards and collection links elsewhere on the page (catalog.js) */
+  all.addEventListener('sk:filter', (e) => {
+    const { values, label } = e.detail;
+    const chip = chips.find((c) => c.dataset.values === values);
+    chips.forEach((c) => c.setAttribute('aria-pressed', c === chip));
+    types = values.split(' ').filter(Boolean);
+    typeLabel = chip ? '' : label;
+    limit = page;
+    render();
+    announce(`Showing ${label || 'all'} products`);
+  });
   select.addEventListener('change', render);
   loadMore.addEventListener('click', () => { limit += page; render(); });
   render();

@@ -42,7 +42,6 @@
       <header class="site-header"><div class="site-header__inner">
         <div class="header-left">
           <button class="hamburger" type="button" aria-label="Open menu" data-mnav-open>${art(H.icons.burger)}</button>
-          <div class="header-utility desktop-only"><a href="${link('/pages/donation')}">${img(H.donateIcon, '', 'width="16" height="16"')} Cow Shelter / Donation</a></div>
         </div>
         <a class="site-header__logo" href="#top"><span class="sk-swap"><img class="sk-ink" src="${H.logo}" alt="Spiritual Kingdom" width="173" height="40"><img class="sk-ivory" src="${H.logoDark}" alt="" width="173" height="40"></span></a>
         <div class="header-right"><div class="site-header__icons">
@@ -80,7 +79,6 @@
           <button class="mnav2__back" type="button" data-mnav-close aria-label="Close menu">←</button>
           ${img(M.logo, 'Spiritual Kingdom', 'class="mnav-logo"')}<strong>${esc(M.title)}</strong>
         </div>
-        <a class="mnav2__combo" href="${link(M.combo.href)}"><span class="t">${esc(M.combo.t)}</span><span class="b">${esc(M.combo.b)}</span></a>
         <ul class="mnav2__utils">${map(M.utils, (u) => `<li><a href="${link(u.href)}">${when(u.icon, () => img(u.icon, '', 'width="16" height="16"'))}${art(u.svg)} ${esc(u.label)}</a></li>`)}</ul>
         <ul class="mnav2">${map(M.cats, (c) => c.subs
           ? `<li class="mnav2__cat"><button class="mnav2__catbtn" type="button">${when(c.icon, () => img(c.icon, '', 'class="ic"'))}<span class="name">${esc(c.label)}</span><span class="pm">+</span></button>

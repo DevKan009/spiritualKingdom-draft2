@@ -336,3 +336,15 @@ body.template-index { background: var(--ivory); }
 
 /* The header and footer mounts must not form boxes, or the sticky header loses the page as its scroll container. */
 #app-header, #app-footer { display: contents; }
+
+/* Catalogue trim (Dec 2026): purpose/crystal card text, Vastu placement label, review product line */
+.sk-body .sb-txt { display: grid; gap: 4px; min-width: 0; }
+.sk-body .sb-meta { color: var(--muted); font-size: 14px; font-weight: 400; line-height: 1.35; }
+.sk-body .pc-place { display: flex; align-items: flex-start; gap: 5px; line-height: 1.35; }
+.sk-body .pc-place .ico { width: 12px; height: 12px; flex: none; margin-top: 2px; transform: rotate(-45deg); }
+.sk-body .t-prod { margin-top: 10px; color: var(--muted); font-size: 13px; font-weight: 500; }
+.sk-body .pc-media img, .sk-body .feat-media img { background: #fff; }
+@media (max-width: 700px) {
+  .sk-body .sb-meta { font-size: 11px; }
+  .sk-body .sb-d, .sk-body [data-panel="tab_11"] .sb-meta { display: none; }
+}
