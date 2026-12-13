@@ -1,4 +1,4 @@
-/* Page body behaviour (from astrotalkcopy). The header, hero, drawer, cart and footer are app.js. */
+/* Page body behaviour. The header, hero, drawer, cart and footer are app.js. */
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];

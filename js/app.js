@@ -2,13 +2,13 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const D = window.DH;
+  const D = window.SK;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const behavior = reduced ? 'auto' : 'smooth';
   const html = document.documentElement;
 
   /* ---------- header: floats over the hero, turns light on scroll ---------- */
-  const headerSection = $('.dh-sticky-header');
+  const headerSection = $('.sk-sticky-header');
   const shell = $('.site-header-shell');
   headerSection.classList.add('gnav-float');
   const measure = () => {
@@ -18,7 +18,7 @@
     html.style.setProperty('--gnav-pin', h - topbar + 'px');
     headerSection.style.top = -topbar + 'px';
   };
-  const bottomNav = $('.dh-bottomnav');
+  const bottomNav = $('.sk-bottomnav');
   let lastY = scrollY;
   const onScroll = () => {
     if (scrollY < 120) shell.classList.remove('gnav-tabs-off');
@@ -116,7 +116,7 @@
   const cart = new Map();
   const rupees = (n) => '₹ ' + n.toLocaleString('en-IN');
   const amount = (s) => Number(String(s).replace(/\.00$/, '').replace(/[^\d]/g, '')) || 0;
-  try { JSON.parse(localStorage.getItem('dh-cart') || '[]').forEach((l) => cart.set(l.key, l)); } catch { /* storage blocked */ }
+  try { JSON.parse(localStorage.getItem('sk-cart') || '[]').forEach((l) => cart.set(l.key, l)); } catch { /* storage blocked */ }
 
   document.body.insertAdjacentHTML('beforeend', `
     <div id="CartDrawer" class="cart-drawer cd3" aria-hidden="true">
@@ -124,8 +124,8 @@
       <aside class="cart-drawer__panel" role="dialog" aria-modal="true" aria-label="Your Cart">
         <header class="cd3-head"><h3>Your Cart <span class="cd3-head__n">(<span data-cart-count>0</span> items)</span></h3>
           <button type="button" class="cd3-close" data-cart-close aria-label="Close">✕</button></header>
-        <div class="clone-cart__items"></div>
-        <div class="clone-cart__foot"><div class="clone-cart__total"><span>Subtotal</span><span data-total></span></div>
+        <div class="sk-cart__items"></div>
+        <div class="sk-cart__foot"><div class="sk-cart__total"><span>Subtotal</span><span data-total></span></div>
           <a class="btn btn--block" href="#">Proceed to checkout</a></div>
       </aside>
     </div>
@@ -136,19 +136,19 @@
   const drawerCart = $('#CartDrawer'), toast = $('.dpx-toast'), sheet = $('.dpx-sheet');
   const qtyFor = (pid) => [...cart.values()].filter((l) => l.pid === pid).reduce((a, l) => a + l.qty, 0);
   /* Every order ships with a free 5 Mukhi Rudraksha (index.html, .gift section) */
-  const giftLine = '<div class="clone-cart__line clone-cart__gift"><img src="assets/img/products/free-rudraksha-2.jpg" alt=""><div><b>5 Mukhi Rudraksha</b><small>Free gift with every order</small></div><span class="clone-cart__free">Free</span></div>';
+  const giftLine = '<div class="sk-cart__line sk-cart__gift"><img src="assets/img/products/free-rudraksha-2.jpg" alt=""><div><b>5 Mukhi Rudraksha</b><small>Free gift with every order</small></div><span class="sk-cart__free">Free</span></div>';
   const paintCart = () => {
     const lines = [...cart.values()];
     const count = lines.reduce((a, l) => a + l.qty, 0);
     $('.header-cart-count').textContent = count;
     $('[data-cart-count]').textContent = count;
     $('[data-total]').textContent = rupees(lines.reduce((a, l) => a + l.qty * amount(l.price), 0));
-    $('.clone-cart__items').innerHTML = lines.length ? lines.map((l) => `
-      <div class="clone-cart__line" data-key="${l.key}"><img src="${l.img}" alt="">
+    $('.sk-cart__items').innerHTML = lines.length ? lines.map((l) => `
+      <div class="sk-cart__line" data-key="${l.key}"><img src="${l.img}" alt="">
         <div><b></b><small></small></div>
-        <div class="clone-cart__qty"><button type="button" data-line="-1" aria-label="One less">−</button><span>${l.qty}</span><button type="button" data-line="1" aria-label="One more">+</button></div></div>`).join('') + giftLine
-      : '<p class="clone-cart__empty">Your cart is empty.</p>';
-    $$('.clone-cart__line[data-key]').forEach((el) => {
+        <div class="sk-cart__qty"><button type="button" data-line="-1" aria-label="One less">−</button><span>${l.qty}</span><button type="button" data-line="1" aria-label="One more">+</button></div></div>`).join('') + giftLine
+      : '<p class="sk-cart__empty">Your cart is empty.</p>';
+    $$('.sk-cart__line[data-key]').forEach((el) => {
       const l = cart.get(el.dataset.key);
       $('b', el).textContent = l.title;
       $('small', el).textContent = [l.variant, l.price].filter(Boolean).join(' · ');
@@ -161,13 +161,13 @@
       box.hidden = n === 0;
       $('[data-qty]', box).textContent = n;
     });
-    try { localStorage.setItem('dh-cart', JSON.stringify(lines)); } catch { /* storage blocked */ }
+    try { localStorage.setItem('sk-cart', JSON.stringify(lines)); } catch { /* storage blocked */ }
   };
 
   const variantsOf = (p) => (p.variants || []).filter((v) => v.a !== false);
   let toastTimer;
   const change = (pid, vid, delta) => {
-    const p = window.DH_PRODUCTS[pid];
+    const p = window.SK_ITEMS[pid];
     const v = variantsOf(p)[vid];
     const key = `${pid}:${vid}`;
     const line = cart.get(key) || { key, pid, title: p.title, img: p.img, price: v ? v.p : p.price, variant: v && v.t !== 'Default Title' ? v.t : '', qty: 0 };
@@ -198,7 +198,7 @@
   };
 
   const openSheet = (pid) => {
-    const p = window.DH_PRODUCTS[pid];
+    const p = window.SK_ITEMS[pid];
     const panel = $('.dpx-sheet__panel');
     panel.innerHTML = `<div class="dpx-sheet__grip"></div>
       <div class="dpx-sheet__top"><img src="${p.img}" alt="" width="56" height="56"><div class="dpx-sheet__ttl"><small>Choose an option</small><strong></strong></div><button type="button" class="dpx-sheet__x" data-sheet-close aria-label="Close">×</button></div>
@@ -234,7 +234,7 @@
     if (!t.matches('[data-add], [data-inc], [data-dec]')) return;
     const row = t.closest('[data-pid]');
     const pid = Number(row.dataset.pid);
-    const many = variantsOf(window.DH_PRODUCTS[pid]).length > 1;
+    const many = variantsOf(window.SK_ITEMS[pid]).length > 1;
     if (row.dataset.vid !== undefined) return change(pid, Number(row.dataset.vid), t.matches('[data-dec]') ? -1 : 1);
     if (many && !t.matches('[data-dec]')) return openSheet(pid);
     const existing = [...cart.values()].find((l) => l.pid === pid);
@@ -245,8 +245,8 @@
     closeSheet(); setCart(false); setDrawer(false);
   });
   /* product ids are positional, so drop saved lines that no longer match */
-  cart.forEach((l, key) => { if (!l.sk && window.DH_PRODUCTS[l.pid]?.title !== l.title) cart.delete(key); });
+  cart.forEach((l, key) => { if (!l.sk && window.SK_ITEMS[l.pid]?.title !== l.title) cart.delete(key); });
   paintCart();
 
-  setTimeout(() => $('#dhb-bubble').classList.add('dh-say'), 8000);
+  setTimeout(() => $('#skb-bubble').classList.add('sk-say'), 8000);
 })();

@@ -1,4 +1,4 @@
-/* Spiritual Kingdom home page body (from astrotalkcopy), scoped to main.sk-body
+/* Spiritual Kingdom home page body, scoped to main.sk-body
    so it never touches the header and footer, and so their global rules are reset here. */
 
 /* This site's global element rules, undone inside the body */
@@ -199,17 +199,6 @@
 .sk-body .load { display: flex; justify-content: center; margin-top: 36px; }
 .sk-body .load .btn-line { min-width: 220px; }
 .sk-body .empty { padding: 32px 0; color: var(--muted); text-align: center; }
-.sk-body .founder { background: var(--ink); color: #cfc8bc; padding: 104px 0; }
-.sk-body .founder-grid { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 480px); justify-content: center; align-items: center; gap: 96px; }
-.sk-body .founder-photo { position: relative; isolation: isolate; }
-.sk-body .founder-photo::before { content: ""; position: absolute; inset: -16px; z-index: -1; border: 1px solid #f0df2199; border-radius: 50% 50% 28px 28px / 40.6% 40.6% 28px 28px; }
-.sk-body .founder-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 50% 50% 14px 14px / 40% 40% 14px 14px; }
-.sk-body .founder h2 { color: var(--ivory); font: 400 56px/1.1 var(--serif); text-wrap: balance; }
-.sk-body .founder-role { margin-top: 10px; color: var(--yellow); font-weight: 500; }
-.sk-body .founder-text .founder-line { margin: 36px 0 18px; color: var(--ivory); font: 400 26px/1.35 var(--serif); }
-.sk-body .founder-text p + p { margin-top: 14px; }
-.sk-body .founder-text .founder-line + p { margin-top: 0; }
-.sk-body .founder-mark { width: 44px; height: auto; margin-top: 40px; }
 .sk-body .about { padding: 40px 0; background: var(--cream); text-align: center; font-size: 14px; }
 .sk-body .about h2, .sk-body .sk-faq h2, .sk-body .seo h2 { color: var(--ink); font: 400 32px/1.25 var(--serif); }
 .sk-body .about h2 { margin-bottom: 20px; }
@@ -246,12 +235,6 @@
   .sk-body .why-track { height: calc(640px + 105vh); }
 }
 @media (max-width: 700px) {
-  .sk-body .founder { padding: 64px 0; }
-  .sk-body .founder-grid { grid-template-columns: minmax(0, 340px); gap: 52px; text-align: center; }
-  .sk-body .founder-photo { margin: 0 28px; }
-  .sk-body .founder h2 { font-size: 36px; }
-  .sk-body .founder-text .founder-line { margin-top: 24px; font-size: 21px; }
-  .sk-body .founder-mark { margin: 28px auto 0; }
   .sk-body .wrap { padding: 0 12px; }
   .sk-body .cats { display: block; padding-top: 4px; }
   .sk-body .cats ul { display: flex; gap: 8px; overflow-x: auto; padding: 0 12px; scrollbar-width: none; }
@@ -326,7 +309,7 @@
 }
 /* The page shows through around the hero's scalloped edge and in its bottom margin:
    paint it the body's ivory so the scallop sits straight on the body, with no cream band. */
-body.template-index { background: var(--ivory); }
+body.home { background: var(--ivory); }
 /* On phones the hero's gold button hangs below the scallop; keep the category circles clear of it. */
 @media (max-width: 700px) {
   .sk-body .cats { padding-top: 14px; }

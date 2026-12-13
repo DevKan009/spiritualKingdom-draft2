@@ -1,6 +1,6 @@
-/* Builds the home page from window.DH (js/data.js). One function per component. */
+/* Builds the home page from window.SK (js/data.js). One function per component. */
 (() => {
-  const D = window.DH;
+  const D = window.SK;
 
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const art = (k) => (k ? D.art[k] || '' : '');
@@ -10,14 +10,14 @@
   const link = (h) => {
     if (!h) return '#';
     if (h === '/') return '#top';
-    return esc(/^\/|divinehindu\.in/i.test(h) ? '#' : h);
+    return esc(/^\//.test(h) ? '#' : h);
   };
   const img = (src, alt = '', extra = '') => (src ? `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async" ${extra}>` : '');
-  const section = (name, html, cls = '', group = 'template--28421153784115') =>
-    `<div id="shopify-section-${group}__${name}" class="shopify-section ${cls}">${html}</div>`;
+  const section = (name, html, cls = '') =>
+    `<div id="sk-section-${name}" class="sk-section ${cls}">${html}</div>`;
 
   /* Variant lists are looked up by key when an ADD button is pressed. */
-  const products = (window.DH_PRODUCTS = []);
+  const products = (window.SK_ITEMS = []);
   const register = (p) => products.push(p) - 1;
 
   const addControl = (p, inner, extra = '', after = '') => `
@@ -109,33 +109,32 @@
   const footer = () => {
     const f = D.footer;
     return `
-    ${section('usp', `<div class="uspx"><div class="uspx__wrap">${map(D.usp, (u) => `<div class="uspx__card"><span class="uspx__ic">${img(u.img, u.t, 'width="54" height="54"')}</span><h3 class="uspx__t">${esc(u.t)}</h3><p class="uspx__p">${esc(u.p)}</p></div>`)}</div></div>`, 'shopify-section-group-footer-group', 'sections--28421127897395')}
+    ${section('usp', `<div class="uspx"><div class="uspx__wrap">${map(D.usp, (u) => `<div class="uspx__card"><span class="uspx__ic">${img(u.img, u.t, 'width="54" height="54"')}</span><h3 class="uspx__t">${esc(u.t)}</h3><p class="uspx__p">${esc(u.p)}</p></div>`)}</div></div>`, 'sk-section-group-footer-group')}
     ${section('footer', `
-      <footer class="dhf" id="dhf-sections--28421127897395__footer">
-        <div class="dhf__main">
-          <div class="dhf__brand"><a href="#top">${img(f.logo, 'Spiritual Kingdom', 'width="208" height="48"')}</a>${map(f.paras, (p) => `<p>${p}</p>`)}
-            <div class="dhf__social">${map(f.social, (s) => `<a href="${link(s.href)}" aria-label="${esc(s.label)}" target="_blank" rel="noopener">${art(s.icon)}</a>`)}</div></div>
+      <footer class="dhf" id="skf-footer">
+        <div class="skf__main">
+          <div class="skf__brand"><a href="#top">${img(f.logo, 'Spiritual Kingdom', 'width="208" height="48"')}</a>${map(f.paras, (p) => `<p>${p}</p>`)}
+            <div class="skf__social">${map(f.social, (s) => `<a href="${link(s.href)}" aria-label="${esc(s.label)}" target="_blank" rel="noopener">${art(s.icon)}</a>`)}</div></div>
           ${map(f.cols, (c) => `<div class="${c.cls}"><h2>${esc(c.title)}</h2><ul>${map(c.links, (l) => `<li><a href="${link(l.href)}">${esc(l.label)}</a></li>`)}</ul></div>`)}
         </div>
-        <div class="dhf__art">${img(f.art, f.artAlt, 'width="1200" height="289"')}</div>
-        <p class="dhf__shloka">${esc(f.shloka)}</p><p class="dhf__legal">${esc(f.legal)}</p><p class="dhf__copy">${esc(f.copy)}</p>
-      </footer>`, 'shopify-section-group-footer-group', 'sections--28421127897395')}`;
+        <p class="skf__shloka">${esc(f.shloka)}</p>${when(f.legal, (l) => `<p class="skf__legal">${esc(l)}</p>`)}<p class="skf__copy">${esc(f.copy)}</p>
+      </footer>`, 'sk-section-group-footer-group')}`;
   };
 
   const bottomNav = () => {
     const b = D.bottomNav;
-    return `<nav class="${b.cls}" id="bn-sections--28421127897395__sticky" style="${esc(b.style)}" data-act="0" aria-label="Bottom navigation">${map(b.items, (i) => `<a href="${link(i.href)}" class="${i.on ? 'is-active' : ''}"><span class="bn__in"><span class="bn__ic" aria-hidden="true">${art(i.icon)}</span><span class="bn__lb">${esc(i.label)}</span></span></a>`)}</nav>`;
+    return `<nav class="${b.cls}" id="bn-sticky" style="${esc(b.style)}" data-act="0" aria-label="Bottom navigation">${map(b.items, (i) => `<a href="${link(i.href)}" class="${i.on ? 'is-active' : ''}"><span class="bn__in"><span class="bn__ic" aria-hidden="true">${art(i.icon)}</span><span class="bn__lb">${esc(i.label)}</span></span></a>`)}</nav>`;
   };
 
   /* ---------------- assemble: the body is static HTML in index.html ---------------- */
   /* The hero must follow the sticky header directly: it slides up under it by --gnav-h. */
   document.getElementById('app-header').innerHTML =
-    section('header', header(), 'shopify-section-group-header-group dh-sticky-header gnav-sticky', 'sections--28421127995699') +
+    section('header', header(), 'sk-section-group-header-group sk-sticky-header gnav-sticky') +
     section('hero', hero());
   document.getElementById('app-footer').innerHTML =
-    footer() + bottomNav() + '<button id="dhb-bubble" type="button" aria-label="Chat with Pandit Ji">🪔</button>';
+    footer() + bottomNav() + '<button id="skb-bubble" type="button" aria-label="Chat with us">🪔</button>';
 
   /* Mega-menu markup carries its own store links. */
-  document.querySelectorAll(':is(#app-header, #app-footer) a[href^="/"], :is(#app-header, #app-footer) a[href*="divinehindu.in"]').forEach((a) => a.setAttribute('href', '#'));
+  document.querySelectorAll(':is(#app-header, #app-footer) a[href^="/"]').forEach((a) => a.setAttribute('href', '#'));
   document.addEventListener('click', (e) => { if (e.target.closest('a')?.href.endsWith('#')) e.preventDefault(); });
 })();

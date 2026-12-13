@@ -1,4 +1,4 @@
-window.DH = {
+window.SK = {
  "header": {
   "announce": "Free 5 Mukhi Rudraksha with every order · Delivered across India",
   "track": "#",
@@ -295,22 +295,22 @@ window.DH = {
   "style": "",
   "heroStyle": "",
   "ambi": [
-   "assets/img/dh-hero-rudraksha-mobile-35c52f5e.jpg",
-   "assets/img/dh-hero-crystal-mobile-499f64d0.jpg"
+   "assets/img/hero-rudraksha-ambient.jpg",
+   "assets/img/hero-crystal-ambient.jpg"
   ],
   "slides": [
    {
     "href": "#",
     "cta": "Shop Rudraksha",
-    "desk": "assets/img/Frame_2147233429-fe8a1d56.jpg",
-    "mob": "assets/img/dh-hero-rudraksha-mobile-6b74b8f9.jpg",
+    "desk": "assets/img/hero-rudraksha.jpg",
+    "mob": "assets/img/hero-rudraksha-mobile.jpg",
     "alt": "Sacred Rudraksha beads and malas"
    },
    {
     "href": "#",
     "cta": "Shop crystal bracelets",
-    "desk": "assets/img/Frame_2147233431-750b4b0c.jpg",
-    "mob": "assets/img/dh-hero-crystal-mobile-fcf1357d.jpg",
+    "desk": "assets/img/hero-crystal.jpg",
+    "mob": "assets/img/hero-crystal-mobile.jpg",
     "alt": "Energy in every bead – natural crystal bracelets"
    }
   ],
@@ -321,7 +321,7 @@ window.DH = {
   "logo": "assets/img/brand/sk-lockup-ivory.png",
   "paras": [
    "At Spiritual Kingdom, we bring you authentic natural crystals, Rudraksha, pyrite and Vastu décor, chosen with care so every piece carries real intention for your home, your wealth and your peace of mind.",
-   "What began as a purpose-driven spiritual brand has grown into a trusted community, recognised among Forbes India DGEMS Select 200 companies and backed by a vision to take Indian spirituality to the world.",
+   "Every order ships with a free 5 Mukhi Rudraksha, with cash on delivery available across India.",
    "Head Office - 528 Sheetal Sppartment, Khatiwala Tank, Indore 452014",
    "Mail : spiritualkingdomglobal@gmail.com"
   ],
@@ -354,7 +354,7 @@ window.DH = {
   ],
   "cols": [
    {
-    "cls": "dhf__col",
+    "cls": "skf__col",
     "title": "Shop by Purpose",
     "links": [
      {
@@ -380,7 +380,7 @@ window.DH = {
     ]
    },
    {
-    "cls": "dhf__col",
+    "cls": "skf__col",
     "title": "Collections",
     "links": [
      {
@@ -414,7 +414,7 @@ window.DH = {
     ]
    },
    {
-    "cls": "dhf__col",
+    "cls": "skf__col",
     "title": "Crystals",
     "links": [
      {
@@ -448,7 +448,7 @@ window.DH = {
     ]
    },
    {
-    "cls": "dhf__col",
+    "cls": "skf__col",
     "title": "Policies",
     "links": [
      {
@@ -482,7 +482,7 @@ window.DH = {
     ]
    },
    {
-    "cls": "dhf__col",
+    "cls": "skf__col",
     "title": "Help",
     "links": [
      {
@@ -504,36 +504,34 @@ window.DH = {
     ]
    }
   ],
-  "art": "assets/img/Group_1321314665-099de0cf.png",
-  "artAlt": "Spiritual Kingdom village scene with a shop, a temple and a cow shelter",
   "shloka": "परित्राणाय साधूनाम् विनाशाय च दुष्कृताम्। धर्मसंस्थापनार्थाय सम्भवामि युगे युगे॥",
-  "legal": "Divinehindu Lifestyle Private Limited · GST: 06AAKCD8130H1ZO · CIN: U47733HR2024PTC120933 · Head Office: 528 Sheetal Sppartment, Khatiwala Tank, Indore 452014",
+  "legal": "",
   "copy": "© 2026 Spiritual Kingdom. All Rights Reserved"
  },
  "usp": [
   {
-   "img": "assets/img/1_90f346ff-640c-4e54-afc0-22c3951d543a-5c831e00.png",
+   "img": "assets/img/usp-1.png",
    "t": "Delivery across India",
    "p": "See shipping policy for details"
   },
   {
-   "img": "assets/img/2_329e507b-e85b-4165-a932-10df0a4fcecb-225a5652.png",
+   "img": "assets/img/usp-2.png",
    "t": "Customer support",
    "p": "Contact our support team"
   },
   {
-   "img": "assets/img/3_005fc6d6-5581-410f-8f63-cee892317406-a610b614.png",
+   "img": "assets/img/usp-3.png",
    "t": "100% Secure Payments",
    "p": "COD/UPI/CARDS"
   },
   {
-   "img": "assets/img/4_adf782cc-9bc3-4ea7-86b6-8107fa79f0e9-cf19d111.png",
+   "img": "assets/img/usp-4.png",
    "t": "Natural & lab-certified",
    "p": "Certificate with eligible pieces"
   }
  ],
  "bottomNav": {
-  "cls": "dh-bottomnav dh-bn bn--many",
+  "cls": "sk-bottomnav sk-bn bn--many",
   "style": "--bn-n:5",
   "items": [
    {
@@ -582,7 +580,7 @@ window.DH = {
   "a14": "<svg viewBox=\"0 0 24 24\" width=\"26\" height=\"26\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"15.2\" r=\"5.4\"></circle><path class=\"ac\" d=\"M9.8 7.3h4.4l1.3 2.1-3.5 2.7-3.5-2.7z\"></path><path d=\"M9.8 7.3 12 4.8l2.2 2.5\"></path></svg>\n",
   "a15": "<svg viewBox=\"0 0 24 24\" width=\"26\" height=\"26\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 3.2 19 7.2v8.2l-7 4.2-7-4.2V7.2z\"></path><path class=\"ac\" d=\"M12 3.2 19 7.2 12 11.2 5 7.2z\"></path><path d=\"M5 7.2l7 4 7-4M12 11.2v8.4\"></path></svg>\n",
   "a17": "<svg viewBox=\"0 0 24 24\" width=\"26\" height=\"26\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><ellipse cx=\"12\" cy=\"15.4\" rx=\"9\" ry=\"3.6\"></ellipse><circle class=\"ac\" cx=\"9\" cy=\"13.2\" r=\"1.7\"></circle><circle class=\"ac\" cx=\"15\" cy=\"13.2\" r=\"1.7\"></circle><path d=\"M12 12.6c-1.2 0-1.8-.9-1.8-1.8 0-1.2 1.8-3.1 1.8-3.1s1.8 1.9 1.8 3.1c0 .9-.6 1.8-1.8 1.8z\"></path></svg>\n",
-  "a20": "<div class=\"mega\">\n            <div class=\"mega__inner\">\n              <div class=\"mega__cats\"><a class=\"mega__cat is-active\" href=\"#\" data-mega-tab=\"0\">Bracelets <span>›</span></a><a class=\"mega__cat\" href=\"#\" data-mega-tab=\"1\">Rudraksha <span>›</span></a><a class=\"mega__cat\" href=\"#\" data-mega-tab=\"2\">Pyrite <span>›</span></a><a class=\"mega__cat\" href=\"#\" data-mega-tab=\"3\">Vastu &amp; Décor <span>›</span></a><a class=\"mega__cat\" href=\"#\" data-mega-tab=\"4\">Crystal Trees <span>›</span></a></div>\n              <div class=\"mega__panels\"><div class=\"mega__panel is-active\" data-mega-panel=\"0\"><a class=\"mega__card\" data-dh-menu-product=\"\" href=\"#\" aria-label=\"Ruby Chips Bracelet\"><img src=\"assets/img/products/p002-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"Ruby Chips Bracelet\"><span>Ruby Chips Bracelet</span>\n            </a><a class=\"mega__card\" data-dh-menu-product=\"\" href=\"#\" aria-label=\"Clear Quartz Bracelet\"><img src=\"assets/img/products/p003-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"Clear Quartz Bracelet\"><span>Clear Quartz Bracelet</span>\n            </a><a class=\"mega__card\" data-dh-menu-product=\"\" href=\"#\" aria-label=\"Money Magnet Bracelet\"><img src=\"assets/img/products/p008-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"Money Magnet Bracelet\"><span>Money Magnet Bracelet</span>\n            </a><a class=\"mega__card\" data-dh-menu-product=\"\" href=\"#\" aria-label=\"Dhanyog Bracelet\"><img src=\"assets/img/products/p009-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"Dhanyog Bracelet\"><span>Dhanyog Bracelet</span>\n            </a><a class=\"mega__card\" data-dh-menu-product=\"\" href=\"#\" aria-label=\"Money Magnet Kada Bracelet\"><img src=\"assets/img/products/p014-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"Money Magnet Kada Bracelet\"><span>Money Magnet Kada Bracelet</span>\n            </a><a class=\"mega__card\" data-dh-menu-product=\"\" href=\"#\" aria-label=\"5 Mukhi Rudraksha Silver Capping Bracelet\"><img src=\"assets/img/products/p015-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"5 Mukhi Rudraksha Silver Capping Bracelet\"><span>5 Mukhi Rudraksha Silver Capping Bracelet</span>\n            </a><a class=\"mega__card\" data-dh-menu-product=\"\" href=\"#\" aria-label=\"Triple Protection Karungali Damru Bracelet\"><img src=\"assets/img/products/p016-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"Triple Protection Karungali Damru Bracelet\"><span>Triple Protection Karungali Damru Bracelet</span>\n            </a><a class=\"mega__card\" data-dh-menu-product=\"\" href=\"#\" aria-label=\"Black Metal Dhanyog Bracelet\"><img src=\"assets/img/products/p017-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"Black Metal Dhanyog Bracelet\"><span>Black Metal Dhanyog Bracelet</span>\n            </a><a class=\"mega__card\" data-dh-menu-product=\"\" href=\"#\" aria-label=\"Black Tourmaline Evil Eye Bracelet\"><img src=\"assets/img/products/p019-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"Black Tourmaline Evil Eye Bracelet\"><span>Black Tourmaline Evil Eye Bracelet</span>\n            </a><a class=\"mega__card\" data-dh-menu-product=\"\" href=\"#\" aria-label=\"Rose &amp; Clear Quartz Bracelet\"><img src=\"assets/img/products/p020-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"Rose &amp; Clear Quartz Bracelet\"><span>Rose &amp; Clear Quartz Bracelet</span>\n            </a></div><div class=\"mega__panel\" data-mega-panel=\"1\"><a class=\"mega__card\" data-dh-menu-product=\"\" href=\"#\" aria-label=\"5 Mukhi Rudraksha Mala\"><img src=\"assets/img/products/p004-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"5 Mukhi Rudraksha Mala\"><span>5 Mukhi Rudraksha Mala</span>\n            </a><a class=\"mega__card\" data-dh-menu-product=\"\" href=\"#\" aria-label=\"5 Mukhi Rudraksha Silver Capping Bracelet\"><img src=\"assets/img/products/p015-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"5 Mukhi Rudraksha Silver Capping Bracelet\"><span>5 Mukhi Rudraksha Silver Capping Bracelet</span>\n            </a><a class=\"mega__card\" data-dh-menu-product=\"\" href=\"#\" aria-label=\"5 Mukhi Rudraksha Bead\"><img src=\"assets/img/products/p018-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"5 Mukhi Rudraksha Bead\"><span>5 Mukhi Rudraksha Bead</span>\n            </a></div><div class=\"mega__panel\" data-mega-panel=\"2\"><a class=\"mega__card\" data-dh-menu-product=\"\" href=\"#\" aria-label=\"Pyrite Zibu Stone\"><img src=\"assets/img/products/p005-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"Pyrite Zibu Stone\"><span>Pyrite Zibu Stone</span>\n            </a><a class=\"mega__card\" data-dh-menu-product=\"\" href=\"#\" aria-label=\"Natural Raw Pyrite\"><img src=\"assets/img/products/p007-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"Natural Raw Pyrite\"><span>Natural Raw Pyrite</span>\n            </a><a class=\"mega__card\" data-dh-menu-product=\"\" href=\"#\" aria-label=\"Pyrite Tortoise\"><img src=\"assets/img/products/p012-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"Pyrite Tortoise\"><span>Pyrite Tortoise</span>\n            </a><a class=\"mega__card\" data-dh-menu-product=\"\" href=\"#\" aria-label=\"Natural Pyrite Anklet\"><img src=\"assets/img/products/p021-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"Natural Pyrite Anklet\"><span>Natural Pyrite Anklet</span>\n            </a></div><div class=\"mega__panel\" data-mega-panel=\"3\"><a class=\"mega__card\" data-dh-menu-product=\"\" href=\"#\" aria-label=\"Citrine Orgonite Pyramid\"><img src=\"assets/img/products/p001-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"Citrine Orgonite Pyramid\"><span>Citrine Orgonite Pyramid</span>\n            </a><a class=\"mega__card\" data-dh-menu-product=\"\" href=\"#\" aria-label=\"Pyrite Zibu Stone\"><img src=\"assets/img/products/p005-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"Pyrite Zibu Stone\"><span>Pyrite Zibu Stone</span>\n            </a><a class=\"mega__card\" data-dh-menu-product=\"\" href=\"#\" aria-label=\"Green Jade Zibu Stone\"><img src=\"assets/img/products/p006-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"Green Jade Zibu Stone\"><span>Green Jade Zibu Stone</span>\n            </a><a class=\"mega__card\" data-dh-menu-product=\"\" href=\"#\" aria-label=\"Natural Raw Pyrite\"><img src=\"assets/img/products/p007-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"Natural Raw Pyrite\"><span>Natural Raw Pyrite</span>\n            </a><a class=\"mega__card\" data-dh-menu-product=\"\" href=\"#\" aria-label=\"Money Magnet Pyramid\"><img src=\"assets/img/products/p010-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"Money Magnet Pyramid\"><span>Money Magnet Pyramid</span>\n            </a><a class=\"mega__card\" data-dh-menu-product=\"\" href=\"#\" aria-label=\"Money Magnet Tortoise\"><img src=\"assets/img/products/p011-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"Money Magnet Tortoise\"><span>Money Magnet Tortoise</span>\n            </a><a class=\"mega__card\" data-dh-menu-product=\"\" href=\"#\" aria-label=\"Pyrite Tortoise\"><img src=\"assets/img/products/p012-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"Pyrite Tortoise\"><span>Pyrite Tortoise</span>\n            </a><a class=\"mega__card\" data-dh-menu-product=\"\" href=\"#\" aria-label=\"Rose Quartz Sphere\"><img src=\"assets/img/products/p013-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"Rose Quartz Sphere\"><span>Rose Quartz Sphere</span>\n            </a></div><div class=\"mega__panel\" data-mega-panel=\"4\"><a class=\"mega__card\" data-dh-menu-product=\"\" href=\"#\" aria-label=\"7 Chakra Crystal Tree\"><img src=\"assets/img/products/p022-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"7 Chakra Crystal Tree\"><span>7 Chakra Crystal Tree</span>\n            </a><a class=\"mega__card\" data-dh-menu-product=\"\" href=\"#\" aria-label=\"Black Tourmaline Crystal Tree\"><img src=\"assets/img/products/p023-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"Black Tourmaline Crystal Tree\"><span>Black Tourmaline Crystal Tree</span>\n            </a><a class=\"mega__card\" data-dh-menu-product=\"\" href=\"#\" aria-label=\"Citrine Crystal Tree\"><img src=\"assets/img/products/p024-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"Citrine Crystal Tree\"><span>Citrine Crystal Tree</span>\n            </a></div></div>\n            </div>\n          </div>",
+  "a20": "<div class=\"mega\">\n            <div class=\"mega__inner\">\n              <div class=\"mega__cats\"><a class=\"mega__cat is-active\" href=\"#\" data-mega-tab=\"0\">Bracelets <span>›</span></a><a class=\"mega__cat\" href=\"#\" data-mega-tab=\"1\">Rudraksha <span>›</span></a><a class=\"mega__cat\" href=\"#\" data-mega-tab=\"2\">Pyrite <span>›</span></a><a class=\"mega__cat\" href=\"#\" data-mega-tab=\"3\">Vastu &amp; Décor <span>›</span></a><a class=\"mega__cat\" href=\"#\" data-mega-tab=\"4\">Crystal Trees <span>›</span></a></div>\n              <div class=\"mega__panels\"><div class=\"mega__panel is-active\" data-mega-panel=\"0\"><a class=\"mega__card\" data-sk-menu-product=\"\" href=\"#\" aria-label=\"Ruby Chips Bracelet\"><img src=\"assets/img/products/p002-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"Ruby Chips Bracelet\"><span>Ruby Chips Bracelet</span>\n            </a><a class=\"mega__card\" data-sk-menu-product=\"\" href=\"#\" aria-label=\"Clear Quartz Bracelet\"><img src=\"assets/img/products/p003-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"Clear Quartz Bracelet\"><span>Clear Quartz Bracelet</span>\n            </a><a class=\"mega__card\" data-sk-menu-product=\"\" href=\"#\" aria-label=\"Money Magnet Bracelet\"><img src=\"assets/img/products/p008-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"Money Magnet Bracelet\"><span>Money Magnet Bracelet</span>\n            </a><a class=\"mega__card\" data-sk-menu-product=\"\" href=\"#\" aria-label=\"Dhanyog Bracelet\"><img src=\"assets/img/products/p009-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"Dhanyog Bracelet\"><span>Dhanyog Bracelet</span>\n            </a><a class=\"mega__card\" data-sk-menu-product=\"\" href=\"#\" aria-label=\"Money Magnet Kada Bracelet\"><img src=\"assets/img/products/p014-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"Money Magnet Kada Bracelet\"><span>Money Magnet Kada Bracelet</span>\n            </a><a class=\"mega__card\" data-sk-menu-product=\"\" href=\"#\" aria-label=\"5 Mukhi Rudraksha Silver Capping Bracelet\"><img src=\"assets/img/products/p015-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"5 Mukhi Rudraksha Silver Capping Bracelet\"><span>5 Mukhi Rudraksha Silver Capping Bracelet</span>\n            </a><a class=\"mega__card\" data-sk-menu-product=\"\" href=\"#\" aria-label=\"Triple Protection Karungali Damru Bracelet\"><img src=\"assets/img/products/p016-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"Triple Protection Karungali Damru Bracelet\"><span>Triple Protection Karungali Damru Bracelet</span>\n            </a><a class=\"mega__card\" data-sk-menu-product=\"\" href=\"#\" aria-label=\"Black Metal Dhanyog Bracelet\"><img src=\"assets/img/products/p017-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"Black Metal Dhanyog Bracelet\"><span>Black Metal Dhanyog Bracelet</span>\n            </a><a class=\"mega__card\" data-sk-menu-product=\"\" href=\"#\" aria-label=\"Black Tourmaline Evil Eye Bracelet\"><img src=\"assets/img/products/p019-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"Black Tourmaline Evil Eye Bracelet\"><span>Black Tourmaline Evil Eye Bracelet</span>\n            </a><a class=\"mega__card\" data-sk-menu-product=\"\" href=\"#\" aria-label=\"Rose &amp; Clear Quartz Bracelet\"><img src=\"assets/img/products/p020-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"Rose &amp; Clear Quartz Bracelet\"><span>Rose &amp; Clear Quartz Bracelet</span>\n            </a></div><div class=\"mega__panel\" data-mega-panel=\"1\"><a class=\"mega__card\" data-sk-menu-product=\"\" href=\"#\" aria-label=\"5 Mukhi Rudraksha Mala\"><img src=\"assets/img/products/p004-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"5 Mukhi Rudraksha Mala\"><span>5 Mukhi Rudraksha Mala</span>\n            </a><a class=\"mega__card\" data-sk-menu-product=\"\" href=\"#\" aria-label=\"5 Mukhi Rudraksha Silver Capping Bracelet\"><img src=\"assets/img/products/p015-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"5 Mukhi Rudraksha Silver Capping Bracelet\"><span>5 Mukhi Rudraksha Silver Capping Bracelet</span>\n            </a><a class=\"mega__card\" data-sk-menu-product=\"\" href=\"#\" aria-label=\"5 Mukhi Rudraksha Bead\"><img src=\"assets/img/products/p018-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"5 Mukhi Rudraksha Bead\"><span>5 Mukhi Rudraksha Bead</span>\n            </a></div><div class=\"mega__panel\" data-mega-panel=\"2\"><a class=\"mega__card\" data-sk-menu-product=\"\" href=\"#\" aria-label=\"Pyrite Zibu Stone\"><img src=\"assets/img/products/p005-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"Pyrite Zibu Stone\"><span>Pyrite Zibu Stone</span>\n            </a><a class=\"mega__card\" data-sk-menu-product=\"\" href=\"#\" aria-label=\"Natural Raw Pyrite\"><img src=\"assets/img/products/p007-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"Natural Raw Pyrite\"><span>Natural Raw Pyrite</span>\n            </a><a class=\"mega__card\" data-sk-menu-product=\"\" href=\"#\" aria-label=\"Pyrite Tortoise\"><img src=\"assets/img/products/p012-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"Pyrite Tortoise\"><span>Pyrite Tortoise</span>\n            </a><a class=\"mega__card\" data-sk-menu-product=\"\" href=\"#\" aria-label=\"Natural Pyrite Anklet\"><img src=\"assets/img/products/p021-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"Natural Pyrite Anklet\"><span>Natural Pyrite Anklet</span>\n            </a></div><div class=\"mega__panel\" data-mega-panel=\"3\"><a class=\"mega__card\" data-sk-menu-product=\"\" href=\"#\" aria-label=\"Citrine Orgonite Pyramid\"><img src=\"assets/img/products/p001-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"Citrine Orgonite Pyramid\"><span>Citrine Orgonite Pyramid</span>\n            </a><a class=\"mega__card\" data-sk-menu-product=\"\" href=\"#\" aria-label=\"Pyrite Zibu Stone\"><img src=\"assets/img/products/p005-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"Pyrite Zibu Stone\"><span>Pyrite Zibu Stone</span>\n            </a><a class=\"mega__card\" data-sk-menu-product=\"\" href=\"#\" aria-label=\"Green Jade Zibu Stone\"><img src=\"assets/img/products/p006-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"Green Jade Zibu Stone\"><span>Green Jade Zibu Stone</span>\n            </a><a class=\"mega__card\" data-sk-menu-product=\"\" href=\"#\" aria-label=\"Natural Raw Pyrite\"><img src=\"assets/img/products/p007-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"Natural Raw Pyrite\"><span>Natural Raw Pyrite</span>\n            </a><a class=\"mega__card\" data-sk-menu-product=\"\" href=\"#\" aria-label=\"Money Magnet Pyramid\"><img src=\"assets/img/products/p010-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"Money Magnet Pyramid\"><span>Money Magnet Pyramid</span>\n            </a><a class=\"mega__card\" data-sk-menu-product=\"\" href=\"#\" aria-label=\"Money Magnet Tortoise\"><img src=\"assets/img/products/p011-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"Money Magnet Tortoise\"><span>Money Magnet Tortoise</span>\n            </a><a class=\"mega__card\" data-sk-menu-product=\"\" href=\"#\" aria-label=\"Pyrite Tortoise\"><img src=\"assets/img/products/p012-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"Pyrite Tortoise\"><span>Pyrite Tortoise</span>\n            </a><a class=\"mega__card\" data-sk-menu-product=\"\" href=\"#\" aria-label=\"Rose Quartz Sphere\"><img src=\"assets/img/products/p013-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"Rose Quartz Sphere\"><span>Rose Quartz Sphere</span>\n            </a></div><div class=\"mega__panel\" data-mega-panel=\"4\"><a class=\"mega__card\" data-sk-menu-product=\"\" href=\"#\" aria-label=\"7 Chakra Crystal Tree\"><img src=\"assets/img/products/p022-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"7 Chakra Crystal Tree\"><span>7 Chakra Crystal Tree</span>\n            </a><a class=\"mega__card\" data-sk-menu-product=\"\" href=\"#\" aria-label=\"Black Tourmaline Crystal Tree\"><img src=\"assets/img/products/p023-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"Black Tourmaline Crystal Tree\"><span>Black Tourmaline Crystal Tree</span>\n            </a><a class=\"mega__card\" data-sk-menu-product=\"\" href=\"#\" aria-label=\"Citrine Crystal Tree\"><img src=\"assets/img/products/p024-1.jpg\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"Citrine Crystal Tree\"><span>Citrine Crystal Tree</span>\n            </a></div></div>\n            </div>\n          </div>",
   "a29": "<svg class=\"hero-scene__trim\" viewBox=\"0 0 390 46\" preserveAspectRatio=\"none\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M0.00,8.00 Q12.34,22.03 30.00,15.95 Q42.76,29.42 60.00,22.58 Q73.19,35.47 90.00,27.88 Q103.63,40.18 120.00,31.86 Q134.08,43.54 150.00,34.51 Q164.54,45.56 180.00,35.83 Q195.00,46.23 210.00,35.83 Q225.46,45.56 240.00,34.51 Q255.92,43.54 270.00,31.86 Q286.37,40.18 300.00,27.88 Q316.81,35.47 330.00,22.58 Q347.24,29.42 360.00,15.95 Q377.66,22.03 390.00,8.00\" fill=\"none\" stroke=\"#F5C95F\" stroke-width=\"2\" vector-effect=\"non-scaling-stroke\"></path></svg>",
   "a30": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5 12h14M13 6l6 6-6 6\"></path></svg>",
   "a57": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\"></rect><circle cx=\"12\" cy=\"12\" r=\"4\"></circle><circle cx=\"17.2\" cy=\"6.8\" r=\"1.1\" fill=\"currentColor\" stroke=\"none\"></circle></svg>",
